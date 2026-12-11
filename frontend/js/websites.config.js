@@ -23,5 +23,11 @@ window.PIPWATCH_WEBSITES = [
         url: "https://www.investing.com",
         description: "Market news and analysis",
         icon: "newspaper"
+    },
+    {
+        name: "Google.com",
+        url: "https://www.google.com",
+        description: "Google",
+        icon: "newspaper"
     }
 ];
