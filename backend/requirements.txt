@@ -1,0 +1,6 @@
+Flask
+flask-cors
+requests
+MetaTrader5
+websockets
+python-dotenv

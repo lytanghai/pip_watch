@@ -1,0 +1,65 @@
+PipWatch/
+│
+├── frontend/
+│   │
+│   ├── index.html
+│   │
+│   ├── css/
+│   │   ├── main.css
+│   │
+│   ├── js/
+│   │   ├── app.js
+│   │
+│   └── assets/
+│       └── icons/
+│
+├── backend/
+│   │
+│   ├── main.py
+│   ├── config.py
+│   ├── requirements.txt
+│   │
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── news_routes.py
+│   │   └── alert_routes.py
+│   │
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── mt5_service.py
+│   │   ├── news_service.py
+│   │   ├── alert_service.py
+│   │   └── telegram_service.py
+│   │
+│   ├── websocket/
+│   │   ├── __init__.py
+│   │   └── price_stream.py
+│   │
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── instrument.py
+│   │   └── alert.py
+│   │
+│   └── utils/
+│       ├── __init__.py
+│       └── file_manager.py
+│
+├── data/
+│   ├── alerts.json
+│   └── news_cache.json
+│
+├── logs/
+│   └── pipwatch.log
+│
+├── .env
+├── .env.example
+├── .gitignore
+└── README.md
+
+
+// mock
+// showTriggeredAlert({
+//     instrument: "XAGUSD",
+//     condition: "ABOVE",
+//     targetPrice: 3333
+// }, 3333);
