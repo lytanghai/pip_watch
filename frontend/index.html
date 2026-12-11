@@ -1,24 +1,29 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>PipWatch - Trading Monitor</title>
+
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/websites.css">
+
+    <!-- JavaScript: defer preserves execution order -->
+    <script src="js/websites.config.js" defer></script>
+    <script src="js/websites.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
 
 <body>
-
     <!-- =====================================
          CREATE / EDIT ALERT MODAL
     ====================================== -->
-
     <div class="modal-overlay" id="alertModal">
-
         <div class="alert-modal">
-
             <header class="modal-header">
                 <div>
                     <h2 id="modalTitle">Create Alert</h2>
@@ -35,12 +40,9 @@
             </header>
 
             <form id="alertForm">
-
                 <input type="hidden" id="alertId">
-
                 <div class="form-group">
                     <label for="instrument">Instrument</label>
-
                     <select id="instrument" required>
                         <option value="XAUUSD">XAUUSD - GOLD</option>
                         <option value="XAGUSD">XAGUSD - SILVER</option>
@@ -79,31 +81,29 @@
                 </div>
 
                 <footer class="modal-footer">
-
                     <button
                         type="button"
                         class="cancel-btn"
                         id="cancelAlert">
                         Cancel
                     </button>
-
                     <button type="submit" class="save-btn">
                         Save Alert
                     </button>
-
                 </footer>
-
             </form>
-
         </div>
-
     </div>
 
     <!-- =====================================
          TOAST NOTIFICATION
     ====================================== -->
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
 
     <!-- =====================================
          TRIGGERED ALERT MODAL
@@ -115,92 +115,63 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="triggeredAlertTitle">
-
         <div class="triggered-alert-modal">
-
             <header class="triggered-alert-header">
-
                 <div class="brand">
                     <span>◈</span> PIPWATCH
                 </div>
-
                 <span class="triggered-badge">
                     PRICE ALERT TRIGGERED
                 </span>
-
             </header>
-
             <main class="triggered-alert-content">
-
                 <div class="alert-icon" aria-hidden="true">🔔</div>
-
                 <h1 id="triggeredAlertTitle">PRICE ALERT</h1>
-
                 <p
                     class="triggered-instrument"
                     id="triggeredInstrument">
                     XAUUSD · GOLD
                 </p>
-
-                <div
-                    class="triggered-price"
-                    id="triggeredPrice">
+                <div class="triggered-price" id="triggeredPrice">
                     $4,300.25
                 </div>
-
                 <div
                     class="triggered-condition"
                     id="triggeredCondition">
                     CROSSED ABOVE $4,300.00
                 </div>
-
                 <div class="triggered-details">
-
                     <div class="detail-card">
                         <span>TARGET PRICE</span>
                         <strong id="triggeredTarget">$4,300.00</strong>
                     </div>
-
                     <div class="detail-card">
                         <span>CURRENT PRICE</span>
                         <strong id="triggeredCurrent">$4,300.25</strong>
                     </div>
-
                 </div>
-
                 <p class="triggered-message">
                     Your price alert has been triggered.
                 </p>
-
                 <button
                     type="button"
                     id="dismissTriggeredAlert">
                     DISMISS ALERT
                 </button>
-
             </main>
-
         </div>
-
     </div>
 
     <!-- =====================================
          MAIN DASHBOARD
     ====================================== -->
-
     <main class="app-container">
-
-        <!-- =====================================
-             DASHBOARD HEADER
-        ====================================== -->
-
+        <!-- DASHBOARD HEADER -->
         <header class="dashboard-header">
-
             <div class="connection-status">
                 <span class="status-dot"></span>
                 <span>Waiting for connection</span>
             </div>
-
         </header>
 
         <!-- =====================================
@@ -208,15 +179,10 @@
         ====================================== -->
 
         <section class="instrument-section">
-
             <div class="instrument-grid">
                 <!-- XAUUSD - GOLD -->
-                <article
-                    class="instrument-card"
-                    data-symbol="XAUUSD">
-
+                <article class="instrument-card" data-symbol="XAUUSD">
                     <header class="card-header">
-
                         <h3 class="instrument-title">
                             <img
                                 src="assets/xau.png"
@@ -224,33 +190,18 @@
                                 width="50">
                             XAUUSD
                         </h3>
-
                         <span class="instrument-type">GOLD</span>
-
                     </header>
-
                     <section class="price-section">
-
-                        <h2 class="price positive">
-                            4,225.778
-                        </h2>
-
+                        <h2 class="price positive">4,225.778</h2>
                         <span class="price-label">Bid Price</span>
-
                     </section>
-
                     <section class="change-section">
-
                         <span class="change-label">Day Change</span>
 
-                        <span class="day-change negative">
-                            -0.45%
-                        </span>
-
+                        <span class="day-change negative">-0.45%</span>
                     </section>
-
                     <section class="range-section">
-
                         <div class="range-item">
                             <span class="detail-label">Bid Low</span>
                             <span class="detail-value">4,200.222</span>
@@ -260,179 +211,98 @@
                             <span class="detail-label">Bid High</span>
                             <span class="detail-value">4,250.999</span>
                         </div>
-
                     </section>
-
                     <footer class="card-footer">
-
                         <div class="volatility-info">
                             <span class="strength-label">Volatility</span>
-
                             <span class="strength-value">
                                 12.45 <small>pips/ms</small>
                             </span>
                         </div>
-
                         <div class="volatility-level">
                             <span class="level-label">Strength</span>
-
-                            <span class="level-value level-3">
-                                LEVEL 3
-                            </span>
+                            <span class="level-value level-3">LEVEL 3</span>
                         </div>
-
                     </footer>
-
                 </article>
 
                 <!-- XAGUSD - SILVER -->
-
-                <article
-                    class="instrument-card"
-                    data-symbol="XAGUSD">
-
+                <article class="instrument-card" data-symbol="XAGUSD">
                     <header class="card-header">
-
-                        <h3 class="instrument-title">
-                            XAGUSD
-                        </h3>
-
+                        <h3 class="instrument-title">XAGUSD</h3>
                         <span class="instrument-type">SILVER</span>
-
                     </header>
-
                     <section class="price-section">
-
-                        <h2 class="price negative">
-                            1.08452
-                        </h2>
-
+                        <h2 class="price negative">1.08452</h2>
                         <span class="price-label">Bid Price</span>
-
                     </section>
-
                     <section class="change-section">
-
                         <span class="change-label">Day Change</span>
-
-                        <span class="day-change positive">
-                            +0.25%
-                        </span>
-
+                        <span class="day-change positive">+0.25%</span>
                     </section>
-
                     <section class="range-section">
-
                         <div class="range-item">
                             <span class="detail-label">Bid Low</span>
                             <span class="detail-value">1.08000</span>
                         </div>
-
                         <div class="range-item">
                             <span class="detail-label">Bid High</span>
                             <span class="detail-value">1.09000</span>
                         </div>
-
                     </section>
-
                     <footer class="card-footer">
-
                         <div class="volatility-info">
                             <span class="strength-label">Volatility</span>
-
                             <span class="strength-value">
                                 12.45 <small>pips/ms</small>
                             </span>
                         </div>
-
                         <div class="volatility-level">
                             <span class="level-label">Strength</span>
-
-                            <span class="level-value level-3">
-                                LEVEL 3
-                            </span>
+                            <span class="level-value level-3">LEVEL 3</span>
                         </div>
-
                     </footer>
-
                 </article>
-
                 <!-- BTCUSD - BITCOIN -->
 
-                <article
-                    class="instrument-card"
-                    data-symbol="BTCUSD">
-
+                <article class="instrument-card" data-symbol="BTCUSD">
                     <header class="card-header">
-
-                        <h3 class="instrument-title">
-                            BTCUSD
-                        </h3>
-
+                        <h3 class="instrument-title">BTCUSD</h3>
                         <span class="instrument-type">CRYPTO</span>
-
                     </header>
-
                     <section class="price-section">
-
-                        <h2 class="price positive">
-                            98,500.25
-                        </h2>
-
+                        <h2 class="price positive">98,500.25</h2>
                         <span class="price-label">Bid Price</span>
-
                     </section>
-
                     <section class="change-section">
-
                         <span class="change-label">Day Change</span>
-
-                        <span class="day-change positive">
-                            +1.25%
-                        </span>
-
+                        <span class="day-change positive">+1.25%</span>
                     </section>
-
                     <section class="range-section">
-
                         <div class="range-item">
                             <span class="detail-label">Bid Low</span>
                             <span class="detail-value">97,000.00</span>
                         </div>
-
                         <div class="range-item">
                             <span class="detail-label">Bid High</span>
                             <span class="detail-value">99,500.00</span>
                         </div>
-
                     </section>
-
                     <footer class="card-footer">
-
                         <div class="volatility-info">
                             <span class="strength-label">Volatility</span>
-
                             <span class="strength-value">
                                 12.45 <small>pips/ms</small>
                             </span>
                         </div>
-
                         <div class="volatility-level">
                             <span class="level-label">Strength</span>
-
-                            <span class="level-value level-3">
-                                LEVEL 3
-                            </span>
+                            <span class="level-value level-3">LEVEL 3</span>
                         </div>
-
                     </footer>
-
                 </article>
-
             </div>
-
         </section>
-
 
         <!-- =====================================
              ALERT CENTER & ECONOMIC NEWS
@@ -445,7 +315,6 @@
             <section class="dashboard-panel alert-panel">
 
                 <header class="panel-header">
-
                     <div>
                         <h2>Alerts Panel</h2>
                         <p>Manage your price conditions</p>
@@ -455,17 +324,12 @@
                         type="button"
                         class="create-alert-btn"
                         id="openAlertModal">
-
                         <span>+</span> Create Alert
-
                     </button>
 
                 </header>
-
                 <!-- Alert Filters -->
-
                 <div class="panel-filters alert-filters">
-
                     <div class="filter-group">
 
                         <label for="alertInstrumentFilter">
@@ -478,68 +342,45 @@
                             <option value="XAGUSD">XAGUSD</option>
                             <option value="BTCUSD">BTCUSD</option>
                         </select>
-
                     </div>
 
                     <div class="filter-group">
-
-                        <label for="alertStatusFilter">
-                            Status
-                        </label>
-
+                        <label for="alertStatusFilter">Status</label>
                         <select id="alertStatusFilter">
                             <option value="ALL">All Status</option>
-                            <option value="ACTIVE">Active</option>
+                            <option value="ACTIVE" selected>Active</option>
                             <option value="DISABLED">Disabled</option>
                         </select>
-
                     </div>
-
                 </div>
-
                 <!-- Alert List -->
-
                 <div class="panel-content">
-
                     <div class="alert-list" id="alertList">
                         <!-- Alerts rendered by JavaScript -->
                     </div>
-
                 </div>
-
             </section>
-
             <!-- ECONOMIC NEWS -->
             <section class="dashboard-panel news-panel">
-
                 <header class="panel-header">
-
                     <div>
                         <h2>Events Panel</h2>
                         <p>Weekly economic calendar</p>
                     </div>
 
-                    <span
-                        id="newsStatus"
-                        class="news-status">
+                    <span id="newsStatus" class="news-status">
                         Loading...
                     </span>
 
                 </header>
-
                 <!-- News Filters -->
-
                 <div class="panel-filters news-filters">
-
                     <div class="filter-group">
-
-                        <label for="newsCurrencyFilter">
-                            Currency
-                        </label>
-
+                        <label for="newsCurrencyFilter">Currency</label>
                         <select id="newsCurrencyFilter">
                             <option value="ALL">All Currencies</option>
-                            <option value="USD">USD</option>
+                            <option value="USD" selected>USD</option>
+                            <option value="JPY">JPY</option>
                             <option value="EUR">EUR</option>
                             <option value="GBP">GBP</option>
                             <option value="JPY">JPY</option>
@@ -549,43 +390,92 @@
                             <option value="NZD">NZD</option>
                             <option value="CNY">CNY</option>
                         </select>
-
                     </div>
-
                     <div class="filter-group">
-
-                        <label for="newsImpactFilter">
-                            Impact
-                        </label>
-
+                        <label for="newsImpactFilter">Impact</label>
                         <select id="newsImpactFilter">
                             <option value="ALL">All Impact</option>
-                            <option value="HIGH">High</option>
+                            <option value="HIGH" selected>High</option>
                             <option value="MEDIUM">Medium</option>
                             <option value="LOW">Low</option>
                         </select>
-
                     </div>
-
                 </div>
-
                 <!-- News List -->
-
                 <div class="panel-content">
-
                     <div id="newsList" class="news-list">
                         <div class="news-loading">
                             Loading economic events...
                         </div>
                     </div>
-
                 </div>
-
             </section>
         </section>
-
     </main>
 
-</body>
+    <!-- =====================================
+         WEBSITE BOOKMARK BUTTON
+    ====================================== -->
 
+    <button
+        id="websiteToggle"
+        class="website-toggle"
+        type="button"
+        aria-label="Open saved websites"
+        aria-controls="websiteDrawer">
+
+        <span class="website-toggle-icon">🌐</span>
+        <span class="website-toggle-text">Websites</span>
+
+    </button>
+
+
+    <!-- =====================================
+         WEBSITE DRAWER OVERLAY
+    ====================================== -->
+
+    <div
+        class="website-overlay"
+        id="websiteOverlay"
+        aria-hidden="true">
+    </div>
+
+    <!-- =====================================
+         WEBSITE DRAWER
+    ====================================== -->
+
+    <aside
+        class="website-drawer"
+        id="websiteDrawer"
+        aria-label="Saved websites">
+
+        <div class="website-drawer-header">
+
+            <div>
+                <h3>Saved Websites</h3>
+                <p>Your trading resources</p>
+            </div>
+
+            <button
+                type="button"
+                id="websiteClose"
+                class="website-close"
+                aria-label="Close saved websites">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="website-list" id="websiteList">
+            <!-- Websites rendered by websites.js -->
+        </div>
+
+        <div class="website-drawer-footer">
+            <span>Manage your bookmarks in</span>
+            <strong>websites.config.js</strong>
+        </div>
+
+    </aside>
+
+</body>
 </html>

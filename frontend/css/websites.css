@@ -1,0 +1,250 @@
+
+/* =====================================
+   WEBSITE FLOATING BUTTON
+===================================== */
+
+.website-toggle {
+    position: fixed;
+    right: 0;
+    top: 60%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 15px 11px;
+    color: #e5e7eb;
+    background: #172335;
+    border: 1px solid #334155;
+    border-right: none;
+    border-radius: 12px 0 0 12px;
+
+    cursor: pointer;
+    transition: background 0.2s, padding 0.2s;
+}
+
+.website-toggle:hover {
+    background: #24364e;
+    padding-right: 16px;
+}
+
+.website-toggle-icon {
+    font-size: 21px;
+}
+
+.website-toggle-text {
+    font-size: 11px;
+    font-weight: 600;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+
+/* =====================================
+   DRAWER OVERLAY
+===================================== */
+
+.website-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.25s ease;
+}
+
+.website-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =====================================
+   WEBSITE DRAWER
+===================================== */
+
+.website-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1100;
+
+    width: 340px;
+    max-width: 90vw;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #111720;
+    border-left: 1px solid #263241;
+
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+}
+
+.website-drawer.active {
+    transform: translateX(0);
+}
+
+
+/* =====================================
+   DRAWER HEADER
+===================================== */
+
+.website-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px;
+    border-bottom: 1px solid #263241;
+}
+
+.website-drawer-header h3 {
+    margin: 0;
+    color: #e5e7eb;
+    font-size: 17px;
+}
+
+.website-drawer-header p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.website-close {
+    width: 32px;
+    height: 32px;
+
+    color: #94a3b8;
+    background: #1e293b;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.website-close:hover {
+    color: #fff;
+    background: #334155;
+}
+
+
+/* =====================================
+   WEBSITE LIST
+===================================== */
+
+.website-list {
+    flex: 1;
+    min-height: 0;
+
+    padding: 15px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.website-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 14px;
+    margin-bottom: 9px;
+
+    color: #e5e7eb;
+    text-decoration: none;
+
+    background: #182230;
+    border: 1px solid #263241;
+    border-radius: 10px;
+
+    transition: 0.2s ease;
+}
+
+.website-item:hover {
+    background: #223249;
+    border-color: #3b82f6;
+    transform: translateX(-3px);
+}
+
+.website-item-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: #26364c;
+    border-radius: 9px;
+
+    font-size: 17px;
+}
+
+.website-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.website-item-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.website-item-description {
+    display: block;
+    margin-top: 5px;
+
+    color: #64748b;
+    font-size: 11px;
+}
+
+.website-item-arrow {
+    color: #64748b;
+    font-size: 16px;
+}
+
+
+/* =====================================
+   DRAWER FOOTER
+===================================== */
+
+.website-drawer-footer {
+    padding: 16px 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    border-top: 1px solid #263241;
+
+    color: #64748b;
+    font-size: 11px;
+}
+
+.website-drawer-footer strong {
+    color: #94a3b8;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+    .website-drawer {
+        width: 300px;
+    }
+}
